@@ -1,0 +1,68 @@
+@if (exibirFormulario) {
+<div
+  class="offcanvas offcanvas-end show"
+  style="visibility: visible"
+  tabindex="-1"
+>
+  <div class="offcanvas-header border-bottom p-4">
+    <h5 class="offcanvas-title fw-bold" style="color: var(--bs-primary)">
+      @if (modoEdicao) { Editar Pessoa } @else { Adicionar Pessoa }
+    </h5>
+    <button
+      (click)="fechar()"
+      aria-label="Close"
+      class="btn-close"
+      type="button"
+    ></button>
+  </div>
+  <div class="offcanvas-body p-4">
+    <form (submit)="$event.preventDefault(); salvarPessoa()">
+      <div class="mb-3">
+        <label
+          class="form-label card-label mb-2"
+          for="personName"
+          style="display: block"
+          >Nome da Pessoa</label
+        >
+        <input
+          class="form-control p-3"
+          id="personName"
+          placeholder="Ex: João Silva"
+          style="
+            border-color: var(--outline-variant);
+            border-radius: 8px;
+            background-color: #f8f9ff;
+          "
+          type="text"
+          [value]="novoNome"
+          (input)="atualizarNome($event)"
+        />
+      </div>
+    </form>
+  </div>
+  <div
+    class="offcanvas-footer p-4 border-top d-flex gap-3"
+    style="background-color: #eff4ff"
+  >
+    <button
+      (click)="fechar()"
+      class="btn btn-outline-secondary flex-grow-1 py-2 fw-semibold"
+      style="
+        border-color: var(--outline-variant);
+        color: var(--on-surface-variant);
+      "
+      type="button"
+    >
+      Cancelar
+    </button>
+    <button
+      (click)="salvarPessoa()"
+      class="btn btn-primary btn-primary-action flex-grow-1"
+      type="button"
+    >
+      @if (modoEdicao) { Atualizar } @else { Salvar }
+    </button>
+  </div>
+</div>
+<div class="offcanvas-backdrop fade show" (click)="fechar()"></div>
+}

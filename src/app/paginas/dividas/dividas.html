@@ -1,0 +1,165 @@
+<link
+  href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+  rel="stylesheet"
+/>
+
+<main class="container-xl">
+  <header
+    class="header-section d-flex flex-column flex-md-row justify-content-between align-items-md-center"
+  >
+    <div class="mb-3 mb-md-0">
+      <h1 class="h3 fw-bold mb-1" style="color: var(--bs-primary)">
+        Gestão de Dívidas
+      </h1>
+      <p class="text-muted small mb-0">
+        Controle e acompanhamento de saldos pendentes.
+      </p>
+    </div>
+    <div class="header-controls d-flex align-items-center gap-3">
+      <button
+        (click)="formPessoa.abrir()"
+        class="btn btn-primary btn-primary-action d-flex align-items-center gap-2"
+      >
+        <span class="material-symbols-outlined">person_add</span>
+        <span>Adicionar Pessoa</span>
+      </button>
+    </div>
+  </header>
+
+  <div class="row g-4 mb-5">
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="card-label">Dívida Total</span>
+          <span class="material-symbols-outlined" style="color: var(--error)"
+            >trending_down</span
+          >
+        </div>
+        <span class="card-value">{{ totalGeralDevido | currency:'BRL' }}</span>
+        <div class="progress progress-thin">
+          <div
+            class="progress-bar"
+            role="progressbar"
+            style="width: 100%; background-color: var(--error)"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="card-label">Total Recebido</span>
+          <span
+            class="material-symbols-outlined"
+            style="color: var(--secondary)"
+            >trending_up</span
+          >
+        </div>
+        <span class="card-value">{{ totalGeralPago | currency:'BRL' }}</span>
+        <div class="progress progress-thin">
+          <div
+            class="progress-bar"
+            role="progressbar"
+            style="width: 100%; background-color: var(--secondary)"
+          ></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="summary-card">
+        <div class="d-flex justify-content-between align-items-center">
+          <span class="card-label">Pendência Líquida</span>
+          <span class="material-symbols-outlined text-muted"
+            >account_balance_wallet</span
+          >
+        </div>
+        <span class="card-value">{{ saldoGeral | currency:'BRL' }}</span>
+        <div class="progress progress-thin">
+          <div
+            class="progress-bar"
+            role="progressbar"
+            style="width: 100%; background-color: var(--on-surface-variant)"
+          ></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="table-container mb-5">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0 border-0">
+        <thead>
+          <tr>
+            <th scope="col" style="width: 30%">Nome</th>
+            <th scope="col">Dívida</th>
+            <th scope="col">Pago</th>
+            <th scope="col">Saldo</th>
+            <th class="text-center" scope="col">Ações</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (item of listaDividas; track item.id) {
+          <tr>
+            <td><span class="fw-semibold">{{ item.nome }}</span></td>
+            <td>{{ item.totalDevido | currency:'BRL' }}</td>
+            <td style="color: var(--secondary); font-weight: 500">
+              {{ item.totalPago | currency:'BRL' }}
+            </td>
+            <td>
+              @if (item.saldo === 0) {
+              <span class="badge-liquidado">
+                <span class="material-symbols-outlined" style="font-size: 14px"
+                  >check_circle</span
+                >
+                Liquidado
+              </span>
+              } @else {
+              <span class="badge-saldo">{{ item.saldo | currency:'BRL' }}</span>
+              }
+            </td>
+            <td class="text-center">
+              <div class="d-flex justify-content-center gap-1">
+                <button
+                  (click)="verDetalhes(item.id)"
+                  class="action-btn border-0 bg-transparent"
+                  title="Detalhes"
+                >
+                  <span class="material-symbols-outlined">visibility</span>
+                </button>
+                <button
+                  (click)="formPessoa.abrir(item)"
+                  class="action-btn border-0 bg-transparent"
+                  title="Editar"
+                >
+                  <span class="material-symbols-outlined">edit</span>
+                </button>
+                <button
+                  (click)="excluirPessoa(item.id)"
+                  class="action-btn delete border-0 bg-transparent"
+                  title="Excluir"
+                >
+                  <span class="material-symbols-outlined">delete</span>
+                </button>
+              </div>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="5" class="text-center py-5 text-muted">
+              <span class="material-symbols-outlined d-block fs-2 mb-2"
+                >person_search</span
+              >
+              Nenhum devedor encontrado.
+            </td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<app-formulario-pessoa #formPessoa (salvar)="onSalvarPessoa($event)">
+</app-formulario-pessoa>
